@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Knowledge Check - Group Nisa</title>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Main container for the paper */
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2.5rem;
+            background-color: #ffffff;
+            border: 1px solid #d1d1d1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-radius: 8px;
+        }
+
+        /* Header */
+        .question-paper-header {
+            text-align: center;
+            /* Teal color from the project manual */
+            border-bottom: 2px solid #0097A7; 
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-paper-header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: #0097A7; /* Teal color */
+        }
+
+        .question-paper-header p {
+            font-size: 1.25rem;
+            margin: 0.5rem 0 0;
+        }
+
+        /* General instructions */
+        .instructions {
+            font-size: 1.1rem;
+            font-style: italic;
+            background-color: #fdfdfd;
+            border: 1px dashed #ccc;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        /* Student Name Input */
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+        }
+        .student-name input {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            padding: 0.25rem 0.5rem;
+            border: none;
+            border-bottom: 2px solid #0097A7;
+            margin-left: 10px;
+            width: 70%;
+        }
+
+        /* Section styling */
+        .section {
+            margin-bottom: 2.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: #000;
+        }
+
+        /* Reference blocks */
+        .reference-block {
+            background-color: #f9f9f9;
+            border: 1px solid #e0e0e0;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .reference-block blockquote {
+            margin: 0;
+            font-style: italic;
+            white-space: pre-wrap; /* Preserves line breaks */
+        }
+        
+        .reference-block.danger {
+            background-color: #fff5f5;
+            border-color: #e53e3e;
+        }
+
+        /* Table styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+
+        table th, table td {
+            border: 1px solid #000;
+            padding: 0.75rem;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #f0f0f0;
+            font-weight: bold;
+        }
+
+        /* Question formatting */
+        .question {
+            margin-bottom: 1.5rem;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .hint {
+            font-size: 1rem;
+            font-style: italic;
+            color: #555;
+            margin-left: 1.5rem;
+        }
+
+        /* Answer box styling */
+        .answer-box-short, .answer-box-long {
+            width: 100%;
+            box-sizing: border-box; 
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            padding: 0.5rem;
+            margin-top: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fdfdfd;
+        }
+        
+        .answer-box-long {
+            height: 4rem; 
+            resize: vertical;
+        }
+        
+        /* Student Download Section */
+        .student-download-section {
+            background-color: #f0f8ff;
+            border: 2px dashed #4682b4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+        }
+        .student-download-section h2 {
+            text-align: center;
+            color: #4682b4;
+            margin-top: 0;
+        }
+        
+        .download-btn {
+            display: block;
+            width: 100%;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 0.75rem;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 1rem;
+            cursor: pointer;
+            border: none;
+            box-sizing: border-box;
+        }
+        
+        .student-download-btn {
+            background-color: #4682b4; /* Blue */
+        }
+        .student-download-btn:hover {
+            background-color: #3a6a92;
+        }
+
+        /* Grading Section */
+        .grading-section {
+            background-color: #fffaf0;
+            border: 2px dashed #ffc107;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+        }
+        
+        .grading-section h2 {
+            text-align: center;
+            color: #d95300;
+            margin-top: 0;
+        }
+        
+        .grading-section textarea {
+            width: 100%;
+            height: 150px;
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 1.1rem;
+            padding: 0.5rem;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+        }
+
+        .grading-section .score-input {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        
+        .grading-section .score-input input {
+            font-size: 1.25rem;
+            font-weight: bold;
+            width: 50px;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid #333;
+        }
+
+        .instructor-download-btn {
+            background-color: #0097A7; /* Theme color */
+        }
+        
+        .instructor-download-btn:hover {
+            background-color: #007986;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="question-paper-header">
+            <h1>Project Knowledge Check</h1>
+            <p>Group Nisa: Herbal Lip Balm</p>
+        </header>
+
+        <p class="instructions">
+            **Instructions:** Please answer the following questions based on your project manual. These questions are designed to check your understanding of the core scientific principles, manufacturing procedures, and safety protocols before you begin.
+        </p>
+
+        <div class="student-name">
+            <label for="student-name-input">Student Name:</label>
+            <input type="text" id="student-name-input" name="student-name-input" placeholder="Enter your full name here">
+        </div>
+
+        <!-- SECTION 1 -->
+        <section class="section">
+            <h2>Section 1: Safety & Core Science</h2>
+            
+            <div class="reference-block danger">
+                <strong>Reference 1: Safety & Hygiene Protocols (Section 2.B)</strong>
+                <blockquote><strong>No Waters:** Avoid water-based ingredients... Water promotes microbes, causes separation, and requires a preservative.
+<br>
+<strong>EO Limits:** Essential Oil (EO) limit is <= 1%.
+<br>
+<strong>Sanitization:** ... all tools must be sanitized with **70% alcohol**.
+<br>
+<strong>Vit E is NOT a Preservative:** Vitamin E is an **antioxidant** to prevent oil rancidity. It does not kill germs.</blockquote>
+            </div>
+
+            <div class="question">
+                <label for="q1" class="question-text">1. According to **Reference 1**, why must you *avoid* adding water-based ingredients to this formula?</label>
+                <p class="hint"><strong>Hint:</strong> The reference mentions three negative things water can cause.</p>
+                <textarea id="q1" name="q1" class="answer-box-long"></textarea>
+            </div>
+
+            <div class="question">
+                <label for="q2" class="question-text">2. What is the specific function of Vitamin E in this lab, and what is it *not*?</label>
+                <p class="hint"><strong>Hint:</strong> See Reference 1. It helps with shelf life, but not by killing germs.</p>
+                <textarea id="q2" name="q2" class="answer-box-long"></textarea>
+            </div>
+
+            <div class="question">
+                <label for="q3" class="question-text">3. What is the maximum percentage (%) limit for adding Essential Oils (EO)?</label>
+                <p class="hint"><strong>Hint:</strong> See "EO Limits" in Reference 1.</p>
+                <input type="text" id="q3" name="q3" class="answer-box-short">
+            </div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="section">
+            <h2>Section 2: Manufacturing Procedure</h2>
+
+            <div class="reference-block">
+                <strong>Reference 2: Methodology (Section 3)</strong>
+                <blockquote><strong>Step 1: Melt</strong>
+Target 70-80°C. Combine **Wax** and **Carrier Oil** in a double boiler.
+<br>
+<strong>Step 2: Cool & Add Butter</strong>
+Remove from heat. Add and stir in the **Shea Butter**. Allow to cool for 1-2 minutes.
+<br>
+<strong>Step 3: Add Additives</strong>
+Add **Vitamin E**, **Herbal Extracts**, **Flavor/EO**, and the pre-mixed **Color**.</blockquote>
+            </div>
+
+            <div class="question">
+                <label for="q4" class="question-text">4. In "Step 1: Melt," what two *base* ingredients are melted together in the double boiler?</label>
+                <p class="hint"><strong>Hint:</strong> These are the first two ingredients listed in Step 1.</p>
+                <input type="text" id="q4" name="q4" class="answer-box-short">
+            </div>
+
+            <div class="question">
+                <label for="q5" class="question-text">5. In "Step 2: Cool & Add Butter," when is the Shea Butter added, and why is it added *after* removing the pot from heat (unlike the wax and oil)?</label>
+                <p class="hint"><strong>Hint:</strong> Shea Butter is a "Butter" not an "Oil" or "Wax". Think about how heat might affect it differently.</p>
+                <textarea id="q5" name="q5" class="answer-box-long"></textarea>
+            </div>
+
+            <div class="question">
+                <label for="q6" class="question-text">6. A note in your manual (Section 1.B) mentions a critical pre-step for the "Color." What must you do with the color pigment *before* adding it in Step 3?</label>
+                <p class="hint"><strong>Hint:</strong> You must do this to ensure the color distributes evenly and isn't spotty.</p>
+                <textarea id="q6" name="q6" class="answer-box-long"></textarea>
+            </div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="section">
+            <h2>Section 3: Experimental Design & Data</h2>
+            
+            <div class="reference-block">
+                <strong>Reference 3: Example Batch Plan (per 20g) | Variable: Wax %</strong>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sample</th>
+                            <th>Wax % (g)</th>
+                            <th>Oil % (g)</th>
+                            <th>Butter % (g)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>A (15% Wax)</strong></td>
+                            <td>15% (3.0g)</td>
+                            <td>73.0% (14.6g)</td>
+                            <td>10% (2.0g)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>B (20% Wax)</strong></td>
+                            <td>20% (4.0g)</td>
+                            <td>68.0% (13.6g)</td>
+                            <td>10% (2.0g)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>C (25% Wax)</strong></td>
+                            <td>25% (5.0g)</td>
+                            <td>63.0% (12.6g)</td>
+                            <td>10% (2.0g)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="question">
+                <label for="q7" class="question-text">7. In the experiment shown in **Reference 3**, what is the single *independent variable* that is being tested?</label>
+                <p class="hint"><strong>Hint:</strong> Look at the sample names (A, B, C) and see which ingredient's percentage is changing.</p>
+                <input type="text" id="q7" name="q7" class="answer-box-short">
+            </div>
+
+            <div class="question">
+                <label for="q8" class="question-text">8. According to the batch plan in **Reference 3**, if you are making Sample **C** (25% Wax), how many grams (g) of **Oil** do you add?</label>
+                <p class="hint"><strong>Hint:</strong> Look at the row for "Sample C" and the column for "Oil % (g)".</p>
+                <input type="text" id="q8" name="q8" class="answer-box-short">
+            </div>
+
+            <div class="reference-block">
+                <strong>Reference 4: Measurement Metrics (Section 4.A)</strong>
+                <blockquote><strong>Hardness (dent depth):</strong> Unit `mm`. Assessment: `Measures firmness (lower 'mm' = harder)`
+<br>
+<strong>Decision Rule (Section 4.B):</strong> The Best Formula Must Have: `Comfortable glide/spreadability`, `Good stability (hardness)`, `Even color`, `High panel preference`</blockquote>
+            </div>
+
+            <div class="question">
+                <label for="q9" class="question-text">9. For the "Hardness (dent depth)" metric, if Sample A has a depth of 5mm and Sample B has a depth of 3mm, which sample is *harder*?</label>
+                <p class="hint"><strong>Hint:</strong> See Reference 4. Does a lower or higher 'mm' value mean it's harder?</p>
+                <input type="text" id="q9" name="q9" class="answer-box-short">
+            </div>
+
+            <div class="question">
+                <label for="q10" class="question-text">10. According to the "Decision Rule" in **Reference 4**, list two of the four qualities the *best* formula must have.</label>
+                <p class="hint"><strong>Hint:</strong> Any two from the list are correct.</p>
+                <textarea id="q10" name="q10" class="answer-box-long"></textarea>
+            </div>
+        </section>
+
+        <!-- SECTION 4: STUDENT DOWNLOAD -->
+        <section class="student-download-section">
+            <h2>Submit Your Answers</h2>
+            <p>Please ensure you have entered your name at the top of the page and answered all questions. Click the button below to download your completed answer sheet as a .docx file for grading.</p>
+            <button class="download-btn student-download-btn" onclick="downloadAnswerSheet()">Download My Answers for Grading</button>
+        </section>
+
+
+        <!-- SECTION 5: GRADING (Instructor) -->
+        <section class="grading-section">
+            <h2>Grading Report (Instructor Use Only)</h2>
+            
+            <div class="score-input">
+                <label for="total-score">Total Score: </label>
+                <input type="text" id="total-score" name="total-score"> / 10
+            </div>
+
+            <label for="instructor-notes"><strong>Instructor Notes & Feedback:</strong></label>
+            <textarea id="instructor-notes" name="instructor-notes" placeholder="Record student answers, observations, and feedback here..."></textarea>
+            
+            <button class="download-btn instructor-download-btn" onclick="downloadAnswerKey()">Download Answer Key & Rubric</button>
+        </section>
+
+    </div>
+
+    <script>
+        function downloadAnswerSheet() {
+            // Get student name
+            const studentName = document.getElementById('student-name-input').value || "No Name Entered";
+
+            // 1. Create the HTML content for the Word doc
+            let fileContent = `
+                <html xmlns:v="urn:schemas-microsoft-com:vml"
+                xmlns:o="urn:schemas-microsoft-com:office:office"
+                xmlns:w="urn:schemas-microsoft-com:office:word"
+                xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
+                xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="utf-8">
+                    <title>Answer Sheet</title>
+                    <style>
+                        @page {
+                            size: 8.5in 11in;
+                            margin: 1in 1in 1in 1in;
+                        }
+                        body {
+                            font-family: 'Times New Roman', Times, serif;
+                            font-size: 12pt;
+                        }
+                        h1 {
+                            font-size: 16pt;
+                            text-align: center;
+                        }
+                        h2 {
+                            font-size: 14pt;
+                        }
+                        .question {
+                            font-size: 12pt;
+                            font-weight: bold;
+                            margin-top: 1rem;
+                        }
+                        .answer {
+                            font-size: 12pt;
+                            font-style: italic;
+                            color: #333;
+                            padding: 10px;
+                            border: 1px solid #ccc;
+                            background: #f9f9f9;
+                            /* Handle line breaks from textarea */
+                            white-space: pre-wrap; 
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>Project Knowledge Check - Answer Sheet</h1>
+                    <h2>Student Name: ${studentName}</h2>
+                    <hr>
+            `;
+
+            // 2. Loop through questions and get answers
+            const questions = [
+                "1. According to Reference 1, why must you *avoid* adding water-based ingredients to this formula?",
+                "2. What is the specific function of Vitamin E in this lab, and what is it *not*?",
+                "3. What is the maximum percentage (%) limit for adding Essential Oils (EO)?",
+                "4. In 'Step 1: Melt,' what two *base* ingredients are melted together in the double boiler?",
+                "5. In 'Step 2: Cool & Add Butter,' when is the Shea Butter added, and why is it added *after* removing the pot from heat (unlike the wax and oil)?",
+                "6. A note in your manual (Section 1.B) mentions a critical pre-step for the 'Color.' What must you do with the color pigment *before* adding it in Step 3?",
+                "7. In the experiment shown in Reference 3, what is the single *independent variable* that is being tested?",
+                "8. According to the batch plan in Reference 3, if you are making Sample C (25% Wax), how many grams (g) of Oil do you add?",
+                "9. For the 'Hardness (dent depth)' metric, if Sample A has a depth of 5mm and Sample B has a depth of 3mm, which sample is *harder*?",
+                "10. According to the 'Decision Rule' in Reference 4, list two of the four qualities the *best* formula must have."
+            ];
+
+            for (let i = 1; i <= 10; i++) {
+                const questionText = questions[i-1];
+                const answerText = document.getElementById('q' + i).value || "No answer provided.";
+                
+                fileContent += `
+                    <p class="question">${questionText.replace(/\*\*/g, '')}</p>
+                    <div class="answer">${answerText.replace(/\n/g, '<br>')}</div>
+                `;
+            }
+
+            fileContent += "</body></html>";
+
+            // 3. Create a data URI
+            const dataUri = 'data:application/vnd.ms-word;charset=utf-8,' + encodeURIComponent(fileContent);
+
+            // 4. Create a temporary link element
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', `GroupNisa_Answers_${studentName.replace(/ /g, '_')}.docx`);
+            
+            // 5. Simulate a click to trigger the download
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function downloadAnswerKey() {
+            // 1. Define the content of the answer key file
+            const fileContent = `
+                <!DOCTYPE html>
+                <html lang="en">
+                <head>
+                    <title>Answer Key - Group Nisa</title>
+                    <style>
+                        body { font-family: 'Times New Roman', Times, serif; line-height: 1.6; max-width: 800px; margin: 2rem auto; padding: 2rem; border: 1px solid #000; }
+                        h1 { text-align: center; }
+                        h2 { border-bottom: 1px solid #ccc; padding-bottom: 5px; }
+                        .question { font-weight: bold; margin-top: 1rem; }
+                        .answer { color: #0097A7; font-size: 1.1rem; border: 1px dashed #ccc; padding: 10px; background: #f9f9f9; }
+                    </style>
+                </head>
+                <body>
+                    <h1>Answer Key & Grading Rubric</h1>
+                    <p>Use this guide to grade the Group Nisa knowledge check. Each question is worth 1 point.</p>
+
+                    <h2>Section 1</h2>
+                    <p class="question">1. Why must you *avoid* adding water-based ingredients?</p>
+                    <p class="answer">**Answer:** Because water promotes microbes (germs), causes separation, and requires a preservative (which this formula doesn't have).</p>
+
+                    <p class="question">2. What is the specific function of Vitamin E, and what is it *not*?</p>
+                    <p class="answer">**Answer:** It is an **antioxidant** to prevent oil rancidity. It is **not** a preservative (it doesn't kill germs).</p>
+
+                    <p class="question">3. What is the maximum percentage (%) limit for adding Essential Oils (EO)?</p>
+                    <p class="answer">**Answer:** 1% (or <= 1%).</p>
+
+                    <h2>Section 2</h2>
+                    <p class="question">4. In "Step 1: Melt," what two *base* ingredients are melted together?</p>
+                    <p class="answer">**Answer:** Wax (Beeswax) and Carrier Oil.</p>
+
+                    <p class="question">5. When is the Shea Butter added, and why is it added *after* removing from heat?</p>
+                    <p class="answer">**Answer:** It's added in Step 2, after removing from heat. This is because butters are more delicate than waxes/oils and high heat can damage their properties.</p>
+
+                    <p class="question">6. What critical pre-step must be done for the "Color"?</p>
+                    <p class="answer">**Answer:** It must be pre-mixed in a small amount of oil before being added to the batch.</p>
+
+                    <h2>Section 3</h2>
+                    <p class="question">7. In Reference 3, what is the single *independent variable*?</p>
+                    <p class="answer">**Answer:** Wax % (or percentage/amount of wax).</p>
+
+                    <p class="question">8. For Sample C (25% Wax), how many grams (g) of Oil do you add?</p>
+                    <p class="answer">**Answer:** 12.6g.</p>
+
+                    <p class="question">9. If Sample A depth is 5mm and Sample B is 3mm, which sample is *harder*?</p>
+                    <p class="answer">**Answer:** Sample B (because a lower 'mm' value means it's harder).</p>
+
+                    <p class="question">10. List two of the four qualities the *best* formula must have.</p>
+                    <p class="answer">**Answer:** Any two of: 1. Comfortable glide/spreadability, 2. Good stability (hardness), 3. Even color, 4. High panel preference.</p>
+
+                </body>
+                </html>
+            `;
+
+            // 2. Create a data URI
+            const dataUri = 'data:text/html;charset=utf-8,' + encodeURIComponent(fileContent);
+
+            // 3. Create a temporary link element
+            const link = document.createElement('a');
+            link.setAttribute('href', dataUri);
+            link.setAttribute('download', 'Answer_Key_Group_Nisa.html');
+            
+            // 4. Simulate a click to trigger the download
+            document.body.appendChild(link); // Required for Firefox
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+
+</body>
+</html>
